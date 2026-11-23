@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply font-sans;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-glass border border-white/10 rounded-2xl shadow-glass;
+  }
+  .glass-card-light {
+    @apply bg-coastal-dark/80 backdrop-blur-glass border border-coastal-brown/30 rounded-2xl;
+  }
+  .btn-primary {
+    @apply bg-coastal-orange hover:bg-orange-500 text-white font-semibold px-4 py-2.5 rounded-xl transition-all active:scale-95 shadow-glow;
+  }
+  .btn-secondary {
+    @apply bg-coastal-brown/50 hover:bg-coastal-brown text-coastal-cream font-medium px-4 py-2.5 rounded-xl border border-coastal-muted/30 transition-all;
+  }
+  .input-field {
+    @apply w-full bg-coastal-black/50 border border-coastal-brown/40 rounded-xl px-4 py-3 text-coastal-cream placeholder-coastal-muted focus:outline-none focus:border-coastal-orange focus:ring-1 focus:ring-coastal-orange/50 transition-all;
+  }
+  .skeleton {
+    @apply animate-pulse bg-coastal-brown/30 rounded-lg;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-coastal-brown rounded-full;
+}
+
+html.light body {
+  @apply bg-gray-50 text-gray-900;
+}
+html.light .glass-card {
+  @apply bg-white/80 border-gray-200 text-gray-900;
+}
+html.light .input-field {
+  @apply bg-white border-gray-300 text-gray-900;
+}
+html.light .btn-secondary {
+  @apply bg-gray-100 text-gray-800 border-gray-300;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}
+
+.receipt-document {
+  background: #fff;
+  color: #000;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 8px;
+}
+
+.receipt-58mm { max-width: 58mm; }
+.receipt-80mm { max-width: 80mm; }
+.receipt-a4 { max-width: 210mm; padding: 20mm; font-size: 14px; }
+
+.receipt-store-name {
+  font-size: 1.25em;
+  font-weight: bold;
+  text-align: center;
+  margin: 0;
+}
+
+.receipt-tagline,
+.receipt-meta {
+  text-align: center;
+  font-size: 0.85em;
+  margin: 2px 0;
+  color: #333;
+}
+
+.receipt-logo {
+  max-height: 56px;
+  object-fit: contain;
+}
+
+.receipt-divider {
+  border-top: 1px dashed #999;
+  margin: 8px 0;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 2px 0;
+}
+
+.receipt-item {
+  margin: 6px 0;
+}
+
+.receipt-item-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.receipt-item-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85em;
+  color: #555;
+}
+
+.receipt-total {
+  font-weight: bold;
+  font-size: 1.15em;
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid #000;
+}
+
+.receipt-discount { color: #080; }
+
+.receipt-qr {
+  width: 100px;
+  height: 100px;
+}
+
+.receipt-thanks {
+  text-align: center;
+  font-weight: bold;
+  margin: 8px 0 4px;
+}
+
+.receipt-policy,
+.receipt-footer-note {
+  text-align: center;
+  font-size: 0.8em;
+  color: #555;
+  margin: 4px 0;
+}
+
+.receipt-codes {
+  text-align: center;
+  margin: 8px 0;
+}

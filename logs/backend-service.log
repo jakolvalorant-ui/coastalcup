@@ -1,0 +1,14 @@
+﻿[2026-08-04 23:41:05] Process starting: Coastal Cup Backend
+
+> coastal-cup-backend@1.0.0 dev
+> node --watch src/index.js
+
+Coastal Cup API running on port 5000
+Database mode: Local JSON (dev)
+Default admin: admin@coastalcup.com / admin123
+Restarting 'src/index.js'
+Coastal Cup API running on port 5000
+Database mode: Local JSON (dev)
+Default admin: admin@coastalcup.com / admin123
+Failed running 'src/index.js'. Waiting for file changes before restarting...
+^C^C

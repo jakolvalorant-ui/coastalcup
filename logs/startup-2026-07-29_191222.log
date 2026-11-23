@@ -1,0 +1,44 @@
+﻿[2026-07-29 19:12:22] [INFO] Launcher started (mode: development)
+[2026-07-29 19:12:22] [INFO] Project root: C:\Users\Rovic\OneDrive\Documents\coastal-cup-pos-backup-2026-05-31-2252
+[2026-07-29 19:12:22] [INFO] Log file: C:\Users\Rovic\OneDrive\Documents\coastal-cup-pos-backup-2026-05-31-2252\logs\startup-2026-07-29_191222.log
+[2026-07-29 19:12:22] [STEP] Validating dependencies...
+[2026-07-29 19:12:25] [SUCCESS] Node.js v24.16.0 - OK
+[2026-07-29 19:12:26] [SUCCESS] npm 11.13.0 - OK
+[2026-07-29 19:12:26] [SUCCESS] Project structure - OK
+[2026-07-29 19:12:26] [STEP] Validating environment configuration...
+[2026-07-29 19:12:26] [WARN] JWT_SECRET appears to be a placeholder - change for production
+[2026-07-29 19:12:26] [INFO] Database mode: Local JSON (development)
+[2026-07-29 19:12:26] [SUCCESS] VITE_API_URL - OK (http://localhost:5000/api)
+[2026-07-29 19:12:26] [SUCCESS] Environment configuration - OK
+[2026-07-29 19:12:26] [SUCCESS] Dependencies already installed - OK
+[2026-07-29 19:12:26] [STEP] Initializing data store...
+[2026-07-29 19:12:26] [SUCCESS] Local JSON database store - OK
+[2026-07-29 19:12:26] [STEP] Checking port availability...
+[2026-07-29 19:12:28] [SUCCESS] Port 5000 (Backend API) - available
+[2026-07-29 19:12:28] [SUCCESS] Port 5173 (Frontend) - available
+[2026-07-29 19:12:28] [STEP] Starting backend API on port 5000...
+[2026-07-29 19:12:31] [SUCCESS] Backend API health check passed (attempt 1/30)
+[2026-07-29 19:12:32] [SUCCESS] Database connection verified (mode: local-json)
+[2026-07-29 19:12:32] [STEP] Starting frontend on port 5173...
+[2026-07-29 19:12:36] [SUCCESS] Frontend application is accessible (HTTP 200, attempt 1/30)
+[2026-07-29 19:12:36] [SUCCESS] Startup completed successfully
+[2026-07-29 19:12:36] [STEP] Opening http://localhost:5173 in default browser...
+[2026-07-29 19:12:36] [INFO] Monitoring services (Ctrl+C to stop)...
+[2026-07-29 20:59:32] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-29 20:59:42] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-29 20:59:52] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-29 21:00:02] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-29 21:00:12] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-29 21:00:22] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-29 21:00:32] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-29 21:00:42] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-29 21:00:52] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-29 21:01:02] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-29 21:01:12] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-29 21:01:22] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-29 21:01:32] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-29 21:01:42] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-29 21:01:52] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-29 21:12:34] [ERROR] Backend process stopped unexpectedly!
+[2026-07-29 21:12:34] [STEP] Shutting down services...
+[2026-07-29 21:12:34] [INFO] Launcher exited.

@@ -1,0 +1,47 @@
+﻿[2026-07-19 03:16:49] [INFO] Launcher started (mode: development)
+[2026-07-19 03:16:49] [INFO] Project root: C:\Users\ADMIN\Documents\coastal-cup-pos-backup-2026-05-31-2252
+[2026-07-19 03:16:49] [INFO] Log file: C:\Users\ADMIN\Documents\coastal-cup-pos-backup-2026-05-31-2252\logs\startup-2026-07-19_031649.log
+[2026-07-19 03:16:49] [STEP] Validating dependencies...
+[2026-07-19 03:16:49] [SUCCESS] Node.js v24.13.1 - OK
+[2026-07-19 03:16:49] [SUCCESS] npm 11.11.1 - OK
+[2026-07-19 03:16:49] [SUCCESS] Project structure - OK
+[2026-07-19 03:16:49] [STEP] Validating environment configuration...
+[2026-07-19 03:16:49] [WARN] JWT_SECRET appears to be a placeholder - change for production
+[2026-07-19 03:16:49] [INFO] Database mode: Local JSON (development)
+[2026-07-19 03:16:49] [SUCCESS] VITE_API_URL - OK (http://localhost:5000/api)
+[2026-07-19 03:16:49] [SUCCESS] Environment configuration - OK
+[2026-07-19 03:16:49] [SUCCESS] Dependencies already installed - OK
+[2026-07-19 03:16:49] [STEP] Initializing data store...
+[2026-07-19 03:16:49] [SUCCESS] Local JSON database store - OK
+[2026-07-19 03:16:49] [STEP] Checking port availability...
+[2026-07-19 03:16:50] [SUCCESS] Port 5000 (Backend API) - available
+[2026-07-19 03:16:51] [SUCCESS] Port 5173 (Frontend) - available
+[2026-07-19 03:16:51] [STEP] Starting backend API on port 5000...
+[2026-07-19 03:16:56] [SUCCESS] Backend API health check passed (attempt 1/30)
+[2026-07-19 03:16:56] [SUCCESS] Database connection verified (mode: local-json)
+[2026-07-19 03:16:56] [STEP] Starting frontend on port 5173...
+[2026-07-19 03:17:01] [SUCCESS] Frontend application is accessible (HTTP 200, attempt 1/30)
+[2026-07-19 03:17:01] [SUCCESS] Startup completed successfully
+[2026-07-19 03:17:01] [STEP] Opening http://localhost:5173 in default browser...
+[2026-07-19 03:17:01] [INFO] Monitoring services (Ctrl+C to stop)...
+[2026-07-19 03:28:02] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-19 03:28:12] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-19 03:28:22] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-19 03:28:32] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-19 03:28:42] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-19 03:28:52] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-19 03:29:02] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-19 03:29:12] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-19 03:29:22] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-19 03:29:32] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-19 03:29:42] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-19 03:29:52] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-19 03:30:02] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-19 03:30:12] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-19 03:30:22] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-19 03:30:32] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-19 03:30:42] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-19 03:30:52] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-19 03:31:02] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-19 03:31:12] [WARN] Backend health check failed during monitoring: The remote server returned an error: (429) Too Many Requests.
+[2026-07-19 03:31:21] [STEP] Shutting down services...

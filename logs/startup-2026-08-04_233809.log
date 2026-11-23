@@ -1,0 +1,19 @@
+﻿[2026-08-04 23:38:09] [INFO] Launcher started (mode: development)
+[2026-08-04 23:38:09] [INFO] Project root: C:\Users\Rovic\OneDrive\Documents\coastal-cup-pos-backup-2026-05-31-2252
+[2026-08-04 23:38:09] [INFO] Log file: C:\Users\Rovic\OneDrive\Documents\coastal-cup-pos-backup-2026-05-31-2252\logs\startup-2026-08-04_233809.log
+[2026-08-04 23:38:09] [STEP] Validating dependencies...
+[2026-08-04 23:38:09] [SUCCESS] Node.js v24.16.0 - OK
+[2026-08-04 23:38:10] [SUCCESS] npm 11.13.0 - OK
+[2026-08-04 23:38:10] [SUCCESS] Project structure - OK
+[2026-08-04 23:38:10] [STEP] Validating environment configuration...
+[2026-08-04 23:38:10] [WARN] JWT_SECRET appears to be a placeholder - change for production
+[2026-08-04 23:38:10] [INFO] Database mode: Local JSON (development)
+[2026-08-04 23:38:10] [SUCCESS] VITE_API_URL - OK (http://localhost:5000/api)
+[2026-08-04 23:38:10] [SUCCESS] Environment configuration - OK
+[2026-08-04 23:38:10] [SUCCESS] Dependencies already installed - OK
+[2026-08-04 23:38:10] [STEP] Initializing data store...
+[2026-08-04 23:38:10] [SUCCESS] Local JSON database store - OK
+[2026-08-04 23:38:10] [STEP] Checking port availability...
+[2026-08-04 23:38:11] [SUCCESS] Port 5000 (Backend API) - available
+[2026-08-04 23:38:12] [STEP] Shutting down services...
+[2026-08-04 23:38:12] [INFO] Launcher exited.

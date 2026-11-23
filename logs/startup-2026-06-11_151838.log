@@ -1,0 +1,29 @@
+﻿[2026-06-11 15:18:38] [INFO] Launcher started (mode: development)
+[2026-06-11 15:18:38] [INFO] Project root: C:\Users\ADMIN\Documents\coastal-cup-pos-backup-2026-05-31-2252
+[2026-06-11 15:18:38] [INFO] Log file: C:\Users\ADMIN\Documents\coastal-cup-pos-backup-2026-05-31-2252\logs\startup-2026-06-11_151838.log
+[2026-06-11 15:18:38] [STEP] Validating dependencies...
+[2026-06-11 15:18:38] [SUCCESS] Node.js v24.13.1 - OK
+[2026-06-11 15:18:39] [SUCCESS] npm 11.11.1 - OK
+[2026-06-11 15:18:39] [SUCCESS] Project structure - OK
+[2026-06-11 15:18:39] [STEP] Validating environment configuration...
+[2026-06-11 15:18:39] [WARN] JWT_SECRET appears to be a placeholder - change for production
+[2026-06-11 15:18:39] [INFO] Database mode: Local JSON (development)
+[2026-06-11 15:18:39] [SUCCESS] VITE_API_URL - OK (http://localhost:5000/api)
+[2026-06-11 15:18:39] [SUCCESS] Environment configuration - OK
+[2026-06-11 15:18:39] [SUCCESS] Dependencies already installed - OK
+[2026-06-11 15:18:39] [STEP] Initializing data store...
+[2026-06-11 15:18:39] [SUCCESS] Local JSON database store - OK
+[2026-06-11 15:18:39] [STEP] Checking port availability...
+[2026-06-11 15:18:41] [SUCCESS] Port 5000 (Backend API) - available
+[2026-06-11 15:18:41] [SUCCESS] Port 5173 (Frontend) - available
+[2026-06-11 15:18:41] [STEP] Starting backend API on port 5000...
+[2026-06-11 15:18:46] [SUCCESS] Backend API health check passed (attempt 1/30)
+[2026-06-11 15:18:46] [SUCCESS] Database connection verified (mode: local-json)
+[2026-06-11 15:18:46] [STEP] Starting frontend on port 5173...
+[2026-06-11 15:18:51] [SUCCESS] Frontend application is accessible (HTTP 200, attempt 1/30)
+[2026-06-11 15:18:51] [SUCCESS] Startup completed successfully
+[2026-06-11 15:18:52] [STEP] Opening http://localhost:5173 in default browser...
+[2026-06-11 15:18:52] [INFO] Monitoring services (Ctrl+C to stop)...
+[2026-06-11 15:34:25] [ERROR] Backend process stopped unexpectedly!
+[2026-06-11 15:34:25] [STEP] Shutting down services...
+[2026-06-11 15:34:26] [INFO] Launcher exited.
