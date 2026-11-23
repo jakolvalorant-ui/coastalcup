@@ -68,8 +68,8 @@ try {
 
             if (-not $Force) {
                 Show-TroubleshootingGuide -Issue 'Duplicate service instance detected' -Steps @(
-                    'Run stop.bat (or start.bat --stop) to shut down the existing instance first.'
-                    'Re-run with start.bat --force to stop existing services and start fresh.'
+                    'Run Launch.ps1 with -Stop to shut down the existing instance first.'
+                    'Re-run Launch.ps1 with -Force to stop existing services and start fresh.'
                     'Manually free ports 5000 and 5173 if another application is using them.'
                 )
                 exit 2
@@ -102,7 +102,7 @@ try {
     if ($null -eq $nodeMajor -or $nodeMajor -lt $script:MinNodeMajor) {
         Show-TroubleshootingGuide -Issue "Node.js $script:MinNodeMajor+ is required (found: $(node -v))" -Steps @(
             'Upgrade Node.js to the latest LTS release.'
-            'Re-run start.bat after upgrading.'
+            'Re-run Launch.ps1 after upgrading.'
         )
         exit 1
     }
@@ -126,7 +126,7 @@ try {
     foreach ($dir in $requiredDirs) {
         if (-not (Test-Path $dir)) {
             Show-TroubleshootingGuide -Issue "Required directory missing: $dir" -Steps @(
-                'Ensure you are running start.bat from the project root.'
+                'Ensure you are running Launch.ps1 from the project root.'
                 'Restore the full project from backup or repository.'
             )
             exit 1
@@ -304,16 +304,16 @@ try {
                     Show-TroubleshootingGuide -Issue "Port $port ($name) is still in use" -Steps @(
                         "Identify the process: netstat -ano | findstr :$port"
                         'Stop the conflicting application or change PORT in backend/.env'
-                        'Use start.bat --force to attempt automatic cleanup'
+                        'Use Launch.ps1 -Force to stop conflicting processes on required ports.'
                     )
                     exit 1
                 }
             }
             else {
                 Show-TroubleshootingGuide -Issue "Port $port ($name) is already in use by $procDesc" -Steps @(
-                    'Run stop.bat to shut down a previous Coastal Cup instance.'
+                    'Run Launch.ps1 -Stop to shut down a previous Coastal Cup instance.'
                     "Find conflicting process: netstat -ano | findstr :$port"
-                    'Use start.bat --force to stop conflicting processes on required ports.'
+                    'Use Launch.ps1 -Force to stop conflicting processes on required ports.'
                 )
                 exit 1
             }
@@ -497,7 +497,7 @@ try {
         Write-Host ''
     }
     Write-Host '  Press Ctrl+C in this window to shut down all services.' -ForegroundColor DarkYellow
-    Write-Host '  Or run stop.bat from the project root.' -ForegroundColor DarkYellow
+    Write-Host '  Or run Launch.ps1 -Stop from the project root.' -ForegroundColor DarkYellow
     Write-Host ''
 
     Write-LauncherLog 'Startup completed successfully' 'SUCCESS'
@@ -521,7 +521,7 @@ try {
             Write-LauncherLog 'Backend process stopped unexpectedly!' 'ERROR'
             Show-TroubleshootingGuide -Issue 'Backend crashed during runtime' -Steps @(
                 "Review $backendLog for errors."
-                'Restart with start.bat after resolving the issue.'
+                'Restart Launch.ps1 after resolving the issue.'
             )
             $exitCode = 1
             break
@@ -531,7 +531,7 @@ try {
             Write-LauncherLog 'Frontend process stopped unexpectedly!' 'ERROR'
             Show-TroubleshootingGuide -Issue 'Frontend crashed during runtime' -Steps @(
                 "Review $frontendLog for errors."
-                'Restart with start.bat after resolving the issue.'
+                'Restart Launch.ps1 after resolving the issue.'
             )
             $exitCode = 1
             break
