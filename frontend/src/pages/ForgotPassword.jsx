@@ -16,8 +16,8 @@ export default function ForgotPassword() {
       const { data } = await auth.forgotPassword(email);
       toast.success(data.message);
       if (data.reset_url) setDevLink(data.reset_url);
-    } catch {
-      toast.error('Request failed');
+    } catch (error) {
+      toast.error(error.response?.data?.error || 'Request failed');
     } finally {
       setLoading(false);
     }
@@ -35,6 +35,9 @@ export default function ForgotPassword() {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            autoComplete="email"
+            autoCapitalize="none"
+            spellCheck="false"
             className="input-field"
             placeholder="your@email.com"
             required

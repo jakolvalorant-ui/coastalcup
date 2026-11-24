@@ -47,11 +47,12 @@ export default function Settings() {
           <input type="file" accept="image/*" onChange={handleImage} className="text-sm" />
         </div>
         <input className="input-field" placeholder="Username" value={form.username} onChange={(e) => setForm({ ...form, username: e.target.value })} />
-        <input className="input-field" type="email" placeholder="Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+        <input className="input-field" type="email" autoComplete="email" placeholder="Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
         <hr className="border-white/10" />
         <p className="text-sm text-coastal-muted">Change password</p>
-        <input type="password" className="input-field" placeholder="Current password" value={form.currentPassword} onChange={(e) => setForm({ ...form, currentPassword: e.target.value })} />
-        <input type="password" className="input-field" placeholder="New password" value={form.newPassword} onChange={(e) => setForm({ ...form, newPassword: e.target.value })} />
+        <p className="text-xs text-coastal-muted">Required to change your email or password.</p>
+        <input type="password" autoComplete="current-password" className="input-field" placeholder="Current password" value={form.currentPassword} onChange={(e) => setForm({ ...form, currentPassword: e.target.value })} />
+        <input type="password" autoComplete="new-password" className="input-field" placeholder="New password" value={form.newPassword} onChange={(e) => setForm({ ...form, newPassword: e.target.value })} />
         <button onClick={save} className="btn-primary w-full">Save Changes</button>
       </div>
     </div>

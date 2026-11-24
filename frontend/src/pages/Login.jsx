@@ -90,6 +90,9 @@ export default function Login() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              autoComplete="email"
+              autoCapitalize="none"
+              spellCheck="false"
               className="input-field"
               placeholder="admin@coastalcup.com"
               required
@@ -102,6 +105,7 @@ export default function Login() {
                 type={showPass ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                autoComplete="current-password"
                 className="input-field pr-12"
                 placeholder="••••••••"
                 required

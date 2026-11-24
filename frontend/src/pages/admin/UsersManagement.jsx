@@ -64,9 +64,9 @@ export default function UsersManagement() {
       </div>
       <Modal open={modal} onClose={() => setModal(false)} title="Register Cashier">
         <div className="space-y-3">
-          <input className="input-field" placeholder="Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+          <input className="input-field" type="email" autoComplete="email" placeholder="Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
           <input className="input-field" placeholder="Username" value={form.username} onChange={(e) => setForm({ ...form, username: e.target.value })} />
-          <input type="password" className="input-field" placeholder="Password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
+          <input type="password" autoComplete="new-password" className="input-field" placeholder="Password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
         </div>
         <button onClick={register} className="btn-primary w-full mt-4">Create Account</button>
       </Modal>

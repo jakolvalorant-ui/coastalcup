@@ -82,19 +82,25 @@ npm run dev
 
 App runs at `http://localhost:5173`
 
+Run backend authentication integration tests from the repository root with
+`npm test --prefix backend`.
+
 For Supabase realtime on the dashboard, set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in `frontend/.env`. Without them, the app polls every 3 seconds.
 
 ## Production Setup (Supabase)
 
 1. Create a [Supabase](https://supabase.com) project
 2. Run `database/schema.sql` in the SQL Editor
-3. Copy URL and service role key to `backend/.env`:
+3. Run `database/migrations/003_normalize_user_emails.sql` to normalize account
+   emails and enforce case-insensitive uniqueness. Resolve any duplicate emails
+   the migration reports before retrying it.
+4. Copy URL and service role key to `backend/.env`:
    ```
    SUPABASE_URL=https://xxx.supabase.co
    SUPABASE_SERVICE_KEY=eyJ...
    ```
-4. Deploy backend to Render/Railway with env vars
-5. Deploy to Vercel with `VITE_API_URL=https://your-api.com/api`. The repository
+5. Deploy backend to Render/Railway with env vars
+6. Deploy to Vercel with `VITE_API_URL=https://your-api.com/api`. The repository
    root is configured to build `frontend/dist`; alternatively, set Vercel's
    Root Directory to `frontend` and use its Vite project configuration.
 

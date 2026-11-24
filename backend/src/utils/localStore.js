@@ -3,10 +3,11 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import bcrypt from 'bcryptjs';
 import { v4 as uuidv4 } from 'uuid';
+import { normalizeEmail } from './email.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = path.join(__dirname, '../../data');
-const DATA_FILE = path.join(DATA_DIR, 'store.json');
+const DATA_FILE = process.env.LOCAL_DB_FILE || path.join(__dirname, '../../data/store.json');
+const DATA_DIR = path.dirname(DATA_FILE);
 
 const defaultStore = () => ({
   users: [],
@@ -122,6 +123,15 @@ export class LocalDB {
 
   async insert(row) {
     return mutateStore((store) => {
+      if (this.table === 'users') {
+        const duplicate = (store.users || []).some(
+          (user) =>
+            normalizeEmail(user.email) === normalizeEmail(row.email) ||
+            user.username === row.username
+        );
+        if (duplicate) return { data: null, error: { code: '23505', message: 'Email or username already exists' } };
+      }
+
       const item = { id: uuidv4(), created_at: new Date().toISOString(), updated_at: new Date().toISOString(), ...row };
       if (!store[this.table]) store[this.table] = [];
       store[this.table].push(item);
@@ -133,6 +143,16 @@ export class LocalDB {
     return mutateStore((store) => {
       const idx = (store[this.table] || []).findIndex((r) => r.id === id);
       if (idx === -1) return { data: null, error: { message: 'Not found' } };
+      if (this.table === 'users') {
+        const duplicate = store.users.some(
+          (user, index) =>
+            index !== idx &&
+            ((updates.email !== undefined && normalizeEmail(user.email) === normalizeEmail(updates.email)) ||
+              (updates.username !== undefined && user.username === updates.username))
+        );
+        if (duplicate) return { data: null, error: { code: '23505', message: 'Email or username already exists' } };
+      }
+
       store[this.table][idx] = { ...store[this.table][idx], ...updates, updated_at: new Date().toISOString() };
       return { data: store[this.table][idx], error: null };
     });

@@ -1,5 +1,6 @@
 import { getSupabase, isSupabaseConfigured } from '../config/supabase.js';
 import { getLocalDB, loadStore, mutateStore } from '../utils/localStore.js';
+import { escapeLikePattern, normalizeEmail } from '../utils/email.js';
 
 export function useLocal() {
   return !isSupabaseConfigured();
@@ -37,6 +38,32 @@ export async function dbSelectOne(table, filters) {
   for (const [k, v] of Object.entries(filters)) q = q.eq(k, v);
   const { data, error } = await q.single();
   return { data, error };
+}
+
+export async function dbFindUserByEmail(email) {
+  const normalizedEmail = normalizeEmail(email);
+  if (useLocal()) {
+    const { data: users, error } = await dbSelect('users');
+    if (error) return { data: null, error };
+    const matches = (users || []).filter((user) => normalizeEmail(user.email) === normalizedEmail);
+    if (matches.length > 1) {
+      return { data: null, error: { code: 'DUPLICATE_EMAIL', message: 'Multiple users share this email address' } };
+    }
+    return { data: matches[0] || null, error: null };
+  }
+
+  const { data: users, error } = await getSupabase()
+    .from('users')
+    .select('*')
+    .ilike('email', escapeLikePattern(normalizedEmail))
+    .limit(2);
+  if (error) return { data: null, error };
+
+  const matches = (users || []).filter((user) => normalizeEmail(user.email) === normalizedEmail);
+  if (matches.length > 1) {
+    return { data: null, error: { code: 'DUPLICATE_EMAIL', message: 'Multiple users share this email address' } };
+  }
+  return { data: matches[0] || null, error: null };
 }
 
 export async function dbInsert(table, row) {
