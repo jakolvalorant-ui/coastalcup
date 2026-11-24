@@ -34,6 +34,8 @@ Enterprise-grade real-time Point of Sale and business management platform for **
 
 ## Quick Start (Local Development)
 
+Use Node.js 22.12 or newer.
+
 ### One-command setup
 
 ```bash
@@ -45,8 +47,12 @@ In two terminals:
 
 ```bash
 npm run dev:backend   # http://localhost:5000
-npm run dev:frontend  # http://localhost:5173
+npm run dev           # http://localhost:5173
 ```
+
+From the repository root, `npm install` installs the frontend workspace;
+`npm run build` creates the production frontend and `npm run preview` serves it
+locally. Run `npm run install:all` to install both frontend and backend.
 
 ### 1. Backend
 
@@ -88,7 +94,9 @@ For Supabase realtime on the dashboard, set `VITE_SUPABASE_URL` and `VITE_SUPABA
    SUPABASE_SERVICE_KEY=eyJ...
    ```
 4. Deploy backend to Render/Railway with env vars
-5. Deploy frontend to Vercel with `VITE_API_URL=https://your-api.com/api`
+5. Deploy to Vercel with `VITE_API_URL=https://your-api.com/api`. The repository
+   root is configured to build `frontend/dist`; alternatively, set Vercel's
+   Root Directory to `frontend` and use its Vite project configuration.
 
 ## Environment Variables
 
