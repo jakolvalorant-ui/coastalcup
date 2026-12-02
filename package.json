@@ -16,6 +16,7 @@
     "dev:backend": "npm run dev --prefix backend",
     "dev:frontend": "npm run dev --workspace=coastal-cup-frontend --",
     "build:frontend": "npm run build --workspace=coastal-cup-frontend",
-    "start:backend": "npm start --prefix backend"
+    "start:backend": "npm start --prefix backend",
+    "start": "node index.js"
   }
 }
